@@ -1,5 +1,7 @@
 # funURL
 
+English · [Kurmancî](README.kmr.md)
+
 funURL is a command-line tool designed as a Swiss Army knife for URLs. It takes a URL as input (via stdin, command-line flags, or arguments) and provides a range of operations for parsing, validation, modification, encoding/decoding, and handling URLs efficiently.
 
 ## Requirements
