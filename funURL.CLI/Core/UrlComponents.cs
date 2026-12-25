@@ -48,7 +48,7 @@ internal readonly record struct UrlComponents(
     /// <returns>The subdomain or empty string if no subdomain exists</returns>
     private static string GetSubdomain(Uri uri)
     {
-        var parts = uri.Host.Split('.');
+        var parts = DnsLabels(uri);
         return parts.Length > 2 ? string.Join('.', parts[..^2]) : string.Empty;
     }
 
@@ -60,9 +60,12 @@ internal readonly record struct UrlComponents(
     /// <returns>The TLD or empty string if the host has no dots</returns>
     private static string GetTld(Uri uri)
     {
-        var parts = uri.Host.Split('.');
+        var parts = DnsLabels(uri);
         return parts.Length >= 2 ? parts[^1] : string.Empty;
     }
+
+    // An IP address has dots but no domain labels, so it has no subdomain or TLD.
+    private static string[] DnsLabels(Uri uri) => uri.HostNameType == UriHostNameType.Dns ? uri.Host.Split('.') : [];
 
     /// <summary>
     /// Formats all components as a multi-line string suitable for console output.
