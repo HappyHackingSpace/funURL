@@ -41,6 +41,8 @@ public class UrlComponentsTests
     [InlineData("https://deep.sub.example.com", "deep.sub")]
     [InlineData("https://example.com", "")]
     [InlineData("https://localhost", "")]
+    [InlineData("http://192.168.1.10/path", "")]
+    [InlineData("http://[::ffff:192.168.1.1]/", "")]
     public void FromUri_ExtractsSubdomainCorrectly(string url, string expectedSubdomain)
     {
         var uri = new Uri(url);
@@ -54,6 +56,8 @@ public class UrlComponentsTests
     [InlineData("https://example.org", "org")]
     [InlineData("https://sub.example.co.uk", "uk")]
     [InlineData("https://localhost", "")]
+    [InlineData("http://192.168.1.10/path", "")]
+    [InlineData("http://[::ffff:192.168.1.1]/", "")]
     public void FromUri_ExtractsTldCorrectly(string url, string expectedTld)
     {
         var uri = new Uri(url);
