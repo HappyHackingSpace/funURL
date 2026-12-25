@@ -12,6 +12,16 @@ public static class CommandInput
     /// <param name="input">The reader to fall back to</param>
     /// <param name="cancellationToken">Cancels the read</param>
     /// <returns>The value, or an empty string when neither source has one</returns>
-    public static async Task<string> FromArgumentOrReaderAsync(string? argument, TextReader input, CancellationToken cancellationToken) =>
-        argument ?? (await input.ReadLineAsync(cancellationToken))?.Trim() ?? string.Empty;
+    public static async Task<string> FromArgumentOrReaderAsync(string? argument, TextReader input, CancellationToken cancellationToken)
+    {
+        if (argument is not null)
+        {
+            return argument;
+        }
+
+        // Console.In reads synchronously and ignores the token, so the read runs on another
+        // thread: Ctrl+C then ends the command while the read still waits for a line.
+        var line = await Task.Run(input.ReadLine, CancellationToken.None).WaitAsync(cancellationToken);
+        return line ?? string.Empty;
+    }
 }
