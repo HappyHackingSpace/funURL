@@ -9,7 +9,11 @@ namespace funURL.CLI.Commands;
 /// </summary>
 public class ParseCommand : Command
 {
-    private readonly Argument<string> urlArgument = new("url") { Description = "URL to parse" };
+    private readonly Argument<string?> urlArgument = new("url")
+    {
+        Description = "URL to parse (read from standard input when omitted)",
+        Arity = ArgumentArity.ZeroOrOne,
+    };
     private readonly Option<bool> protocolOption = new("--protocol", "-c") { Description = "Extract protocol/scheme" };
     private readonly Option<bool> subdomainOption = new("--subdomain", "-s") { Description = "Extract subdomain" };
     private readonly Option<bool> tldOption = new("--tld", "-t") { Description = "Extract top-level domain" };
@@ -33,7 +37,7 @@ public class ParseCommand : Command
         SetAction(
             async (parseResult, cancellationToken) =>
             {
-                var url = parseResult.GetValue(urlArgument)!;
+                var url = await CommandInput.FromArgumentOrReaderAsync(parseResult.GetValue(urlArgument), Console.In, cancellationToken);
 
                 var result = UrlOperations.ValidateUrl(url).Map(UrlComponents.FromUri);
 

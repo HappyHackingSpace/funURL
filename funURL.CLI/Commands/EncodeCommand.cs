@@ -9,7 +9,11 @@ namespace funURL.CLI.Commands;
 /// </summary>
 public class EncodeCommand : Command
 {
-    private readonly Argument<string> inputArgument = new("input") { Description = "String to encode" };
+    private readonly Argument<string?> inputArgument = new("input")
+    {
+        Description = "String to encode (read from standard input when omitted)",
+        Arity = ArgumentArity.ZeroOrOne,
+    };
     private readonly Option<bool> queryOption = new("--query", "-c") { Description = "Encode as query component (uses + for spaces)" };
 
     private EncodeCommand()
@@ -21,7 +25,7 @@ public class EncodeCommand : Command
         SetAction(
             async (parseResult, cancellationToken) =>
             {
-                var input = parseResult.GetValue(inputArgument)!;
+                var input = await CommandInput.FromArgumentOrReaderAsync(parseResult.GetValue(inputArgument), Console.In, cancellationToken);
                 var asQuery = parseResult.GetValue(queryOption);
 
                 var result = UrlOperations.ValidateInput(input, "Input").Map(validInput => UrlOperations.Encode(validInput, asQuery));
