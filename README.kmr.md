@@ -93,7 +93,7 @@ funurl decode -c "param%3Dvalue%20with%20spaces"
 ### Rakirina URLyên dubare
 
 ```bash
-funurl dedupe https://google.com https://google.com/home?qs=value https://google.com/home?qs=secondValue https://google.com/home?qs=newValue&secondQs=anotherValue https://google.com/home?qs=asd&secondQs=das https://site.com/api/users/123 https://site.com/api/users/222 https://site.com/api/users/412/profile https://site.com/users/photos/photo.jpg https://site.com/users/photos/myPhoto.jpg https://site.com/users/photos/photo.png https://google.com/home/?q=2&d=asd https://my.site/profile?param1=1&param2=2 https://my.site/profile?param3=3
+funurl dedupe "https://google.com" "https://google.com/home?qs=value" "https://google.com/home?qs=secondValue" "https://google.com/home?qs=newValue&secondQs=anotherValue" "https://google.com/home?qs=asd&secondQs=das" "https://site.com/api/users/123" "https://site.com/api/users/222" "https://site.com/api/users/412/profile" "https://site.com/users/photos/photo.jpg" "https://site.com/users/photos/myPhoto.jpg" "https://site.com/users/photos/photo.png" "https://google.com/home/?q=2&d=asd" "https://my.site/profile?param1=1&param2=2" "https://my.site/profile?param3=3"
 
 cat urls.txt | funurl dedupe
 ```
@@ -132,7 +132,7 @@ funurl modify -c https -p /new/path http://vulnerabletarget.com/old
 
 ## Beşdarî
 
-Hack bike! Ji bîr neke ku [CONTRIBUTING](./CONTRIBUTING) bişopînî
+Hack bike! Ji bîr neke ku [CONTRIBUTING](./CONTRIBUTING.md) bişopînî
 
 ---
 
